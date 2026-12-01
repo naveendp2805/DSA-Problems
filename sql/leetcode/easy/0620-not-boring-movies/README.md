@@ -1,4 +1,4 @@
-# Not Boring Movies
+# Q3. Not Boring Movies
 
 ![Difficulty](https://img.shields.io/badge/Difficulty-Easy-green)
 
@@ -60,16 +60,14 @@ We have three movies with odd-numbered IDs: 1, 3, and 5. The movie with ID = 3 i
 ## Solution
 
 **Language:** SQL  
-**Runtime:** 246 ms (beats 95.93%)  
+**Runtime:** 263 ms (beats 80.23%)  
 **Memory:** 0B (beats 100.00%)  
-**Submitted:** 2026-09-11T07:01:39.281Z  
+**Submitted:** 2026-12-01T06:03:29.419Z  
 
 ```sql
 # Write your MySQL query statement below
-SELECT
-    *
-FROM Cinema
-WHERE id % 2 = 1 AND description != 'boring'
+SELECT * FROM Cinema
+WHERE id % 2 = 1 AND description != "boring"
 ORDER BY rating DESC;
 ```
 
