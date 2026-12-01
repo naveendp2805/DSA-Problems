@@ -1,4 +1,4 @@
-# Find Customer Referee
+# Q4. Find Customer Referee
 
 ![Difficulty](https://img.shields.io/badge/Difficulty-Easy-green)
 
@@ -62,15 +62,13 @@ Output:
 ## Solution
 
 **Language:** SQL  
-**Runtime:** 547 ms (beats 45.85%)  
+**Runtime:** 400 ms (beats 98.09%)  
 **Memory:** 0B (beats 100.00%)  
-**Submitted:** 2026-09-10T14:44:01.345Z  
+**Submitted:** 2026-12-01T06:05:39.683Z  
 
 ```sql
 # Write your MySQL query statement below
-SELECT
-    name
-FROM Customer
+SELECT name FROM Customer
 WHERE referee_id != 2 OR referee_id IS NULL;
 ```
 
