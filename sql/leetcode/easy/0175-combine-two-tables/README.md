@@ -81,9 +81,9 @@ addressId = 1 contains information about the address of personId = 2.
 ## Solution
 
 **Language:** SQL  
-**Runtime:** 360 ms (beats 90.01%)  
+**Runtime:** 465 ms (beats 54.44%)  
 **Memory:** 0B (beats 100.00%)  
-**Submitted:** 2026-12-01T05:56:03.968Z  
+**Submitted:** 2026-12-01T05:54:54.712Z  
 
 ```sql
 # Write your MySQL query statement below
