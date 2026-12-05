@@ -1,4 +1,4 @@
-# Consecutive Numbers
+# Q3. Consecutive Numbers
 
 ![Difficulty](https://img.shields.io/badge/Difficulty-Medium-yellow)
 
@@ -57,14 +57,13 @@ Explanation: 1 is the only number that appears consecutively for at least three 
 ## Solution
 
 **Language:** SQL  
-**Runtime:** 542 ms (beats 91.57%)  
+**Runtime:** 448 ms (beats 97.43%)  
 **Memory:** 0B (beats 100.00%)  
-**Submitted:** 2026-09-13T16:18:49.575Z  
+**Submitted:** 2026-12-05T06:36:17.078Z  
 
 ```sql
 # Write your MySQL query statement below
-SELECT DISTINCT
-    num AS ConsecutiveNums
+SELECT DISTINCT num AS 'ConsecutiveNums'
 FROM (
     SELECT
         num,
