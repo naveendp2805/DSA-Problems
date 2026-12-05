@@ -1,4 +1,4 @@
-# Investments in 2016
+# Q1. Investments in 2016
 
 ![Difficulty](https://img.shields.io/badge/Difficulty-Medium-yellow)
 
@@ -69,9 +69,9 @@ So, the result is the sum of tiv_2016 of the first and last record, which is 45.
 ## Solution
 
 **Language:** SQL  
-**Runtime:** 596 ms (beats 76.17%)  
+**Runtime:** 482 ms (beats 98.65%)  
 **Memory:** 0B (beats 100.00%)  
-**Submitted:** 2026-09-15T09:56:27.418Z  
+**Submitted:** 2026-12-05T11:06:51.962Z  
 
 ```sql
 # Write your MySQL query statement below
@@ -82,19 +82,15 @@ SELECT
     ) AS tiv_2016
 FROM Insurance
 WHERE tiv_2015 IN (
-    SELECT tiv_2015
-    FROM Insurance
+    SELECT tiv_2015 FROM Insurance
     GROUP BY tiv_2015
     HAVING COUNT(*) > 1
-)
-AND (lat, lon) IN (
-    SELECT
-        lat,
-        lon
-    FROM Insurance
+) AND (lat, lon) IN (
+    SELECT lat, lon FROM Insurance
     GROUP BY lat, lon
     HAVING COUNT(*) = 1
 );
+
 ```
 
 ---
