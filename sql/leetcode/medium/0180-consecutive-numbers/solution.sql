@@ -1,6 +1,5 @@
 # Write your MySQL query statement below
-SELECT DISTINCT
-    num AS ConsecutiveNums
+SELECT DISTINCT num AS 'ConsecutiveNums'
 FROM (
     SELECT
         num,
