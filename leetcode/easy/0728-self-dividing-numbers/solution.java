@@ -12,18 +12,15 @@ class Solution {
     }
 
     private boolean isSelfDivide(int n) {
-        List<Integer> digits = new ArrayList<>();
         int num = n;
 
         while(num != 0) {
-            digits.add(num % 10);
-            num /= 10;
-        }
-
-        for(int digit : digits) {
+            int digit = num % 10;
             if(digit == 0 || n % digit != 0) {
                 return false;
-            } 
+            } else {
+                num /= 10;
+            }
         }
 
         return true;
