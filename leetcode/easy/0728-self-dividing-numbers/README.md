@@ -41,9 +41,9 @@ Output: [48,55,66,77]
 ## Solution
 
 **Language:** Java  
-**Runtime:** 5 ms (beats 4.59%)  
-**Memory:** 45.4 MB (beats 5.13%)  
-**Submitted:** 2026-12-16T05:01:55.384Z  
+**Runtime:** 2 ms (beats 99.70%)  
+**Memory:** 42.5 MB (beats 6.28%)  
+**Submitted:** 2026-12-16T05:04:13.171Z  
 
 ```java
 class Solution {
@@ -60,18 +60,15 @@ class Solution {
     }
 
     private boolean isSelfDivide(int n) {
-        List<Integer> digits = new ArrayList<>();
         int num = n;
 
         while(num != 0) {
-            digits.add(num % 10);
-            num /= 10;
-        }
-
-        for(int digit : digits) {
+            int digit = num % 10;
             if(digit == 0 || n % digit != 0) {
                 return false;
-            } 
+            } else {
+                num /= 10;
+            }
         }
 
         return true;
