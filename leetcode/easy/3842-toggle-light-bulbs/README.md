@@ -53,22 +53,27 @@ Return the list of integers denoting the light bulbs that are on in the end, **s
 ## Solution
 
 **Language:** Java  
-**Runtime:** 8 ms (beats 40.12%)  
-**Memory:** 46.6 MB (beats 10.91%)  
-**Submitted:** 2026-12-26T16:29:22.878Z  
+**Runtime:** 3 ms (beats 98.23%)  
+**Memory:** 46.4 MB (beats 20.94%)  
+**Submitted:** 2026-12-26T16:32:05.564Z  
 
 ```java
 class Solution {
     public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
-        TreeSet<Integer> set = new TreeSet<>();
+        boolean[] on = new boolean[101];
+        List<Integer> res = new ArrayList<>();
 
-        for(Integer bulb : bulbs) {
-            if(!set.remove(bulb)) {
-                set.add(bulb);
+        for(int bulb : bulbs) {
+            on[bulb] = !on[bulb];
+        }
+
+        for(int i=1; i<=100; i++) {
+            if(on[i]) {
+                res.add(i);
             }
         }
 
-        return new ArrayList<>(set);
+        return res;
     }
 }
 ```
