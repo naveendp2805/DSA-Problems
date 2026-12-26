@@ -3,18 +3,11 @@ class Solution {
         TreeSet<Integer> set = new TreeSet<>();
 
         for(Integer bulb : bulbs) {
-            if(set.contains(bulb)) {
-                set.remove(bulb);
-            } else {
+            if(!set.remove(bulb)) {
                 set.add(bulb);
             }
         }
 
-        List<Integer> res = new ArrayList<>();
-        for(int bulb : set) {
-            res.add(bulb);
-        }
-
-        return res;
+        return new ArrayList<>(set);
     }
 }
