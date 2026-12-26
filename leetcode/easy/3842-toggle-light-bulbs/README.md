@@ -54,8 +54,8 @@ Return the list of integers denoting the light bulbs that are on in the end, **s
 
 **Language:** Java  
 **Runtime:** 8 ms (beats 40.12%)  
-**Memory:** 46.4 MB (beats 32.45%)  
-**Submitted:** 2026-12-26T16:27:21.261Z  
+**Memory:** 46.6 MB (beats 10.91%)  
+**Submitted:** 2026-12-26T16:29:22.878Z  
 
 ```java
 class Solution {
@@ -63,19 +63,12 @@ class Solution {
         TreeSet<Integer> set = new TreeSet<>();
 
         for(Integer bulb : bulbs) {
-            if(set.contains(bulb)) {
-                set.remove(bulb);
-            } else {
+            if(!set.remove(bulb)) {
                 set.add(bulb);
             }
         }
 
-        List<Integer> res = new ArrayList<>();
-        for(int bulb : set) {
-            res.add(bulb);
-        }
-
-        return res;
+        return new ArrayList<>(set);
     }
 }
 ```
