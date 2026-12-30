@@ -8,11 +8,12 @@ class Solution {
 
         for(String str : arr) {
             if(freq.get(str) == 1) {
+                
                 k--;
-            }
 
-            if(k == 0) {
-                return str;
+                if(k == 0) {
+                    return str;
+                }
             }
         }
 
