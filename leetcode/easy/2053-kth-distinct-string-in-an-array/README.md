@@ -59,19 +59,19 @@ The only distinct string is "b". Since there are fewer than 3 distinct strings, 
 
 **Language:** Java  
 **Runtime:** 7 ms (beats 77.02%)  
-**Memory:** 46.2 MB (beats 5.63%)  
-**Submitted:** 2026-12-30T10:53:21.950Z  
+**Memory:** 45.7 MB (beats 40.94%)  
+**Submitted:** 2026-12-30T10:54:26.830Z  
 
 ```java
 class Solution {
     public String kthDistinct(String[] arr, int k) {
-        Map<String, Integer> freq = new LinkedHashMap<>();
+        Map<String, Integer> freq = new HashMap<>();
 
         for(String str : arr) {
             freq.put(str, freq.getOrDefault(str, 0) + 1);
         }
 
-        for(String str : freq.keySet()) {
+        for(String str : arr) {
             if(freq.get(str) == 1) {
                 k--;
             }
