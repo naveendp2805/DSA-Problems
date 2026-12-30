@@ -58,9 +58,9 @@ The only distinct string is "b". Since there are fewer than 3 distinct strings, 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 7 ms (beats 77.02%)  
-**Memory:** 45.7 MB (beats 40.94%)  
-**Submitted:** 2026-12-30T10:54:26.830Z  
+**Runtime:** 6 ms (beats 97.72%)  
+**Memory:** 45.8 MB (beats 25.42%)  
+**Submitted:** 2026-12-30T10:55:08.442Z  
 
 ```java
 class Solution {
@@ -73,11 +73,12 @@ class Solution {
 
         for(String str : arr) {
             if(freq.get(str) == 1) {
+                
                 k--;
-            }
 
-            if(k == 0) {
-                return str;
+                if(k == 0) {
+                    return str;
+                }
             }
         }
 
