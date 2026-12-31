@@ -13,39 +13,20 @@ class Solution {
         ListNode res = new ListNode(0);
         ListNode head = res;
 
-        while(list1 != null && list2 != null)
-        {
-            int v1 = list1.val, v2 = list2.val;
-            
-            ListNode n;
+        while(list1 != null && list2 != null) {
 
-            if(v1 < v2) {
-                n = new ListNode(v1);
+            if(list1.val <= list2.val) {
+                head.next = list1;
                 list1 = list1.next;
             } else {
-                n = new ListNode(v2);
+                head.next = list2;
                 list2 = list2.next;
             }
 
-            head.next = n;
             head = head.next;
         }
 
-        while(list1 != null) {
-            ListNode n = new ListNode(list1.val);
-            list1 = list1.next;
-
-            head.next = n;
-            head = head.next;
-        }
-
-        while(list2 != null) {
-            ListNode n = new ListNode(list2.val);
-            list2 = list2.next;
-
-            head.next = n;
-            head = head.next;
-        }
+        head.next = list1 != null ? list1 : list2;
 
         return res.next;
     }
