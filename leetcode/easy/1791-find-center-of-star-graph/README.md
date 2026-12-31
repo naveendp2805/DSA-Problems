@@ -43,30 +43,14 @@ Output: 1
 ## Solution
 
 **Language:** Java  
-**Runtime:** 3 ms (beats 23.74%)  
-**Memory:** 107.6 MB (beats 99.72%)  
-**Submitted:** 2026-12-31T05:55:53.325Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 110.7 MB (beats 25.61%)  
+**Submitted:** 2026-12-31T05:57:56.403Z  
 
 ```java
 class Solution {
     public int findCenter(int[][] edges) {
-        int n = edges.length + 1;
-        int[] connections = new int[n + 1];
-
-        for(int[] edge : edges) {
-            connections[edge[0]]++;
-            connections[edge[1]]++;
-        }
-
-        int center = 0, maxCount = 0;
-        for(int i=1; i<=n; i++) {
-            if(connections[i] > maxCount) {
-                maxCount = connections[i];
-                center = i;
-            }
-        }
-
-        return center;
+        return edges[0][0] == edges[1][0] || edges[0][0] == edges[1][1] ? edges[0][0] : edges[0][1];
     }
 }
 ```
