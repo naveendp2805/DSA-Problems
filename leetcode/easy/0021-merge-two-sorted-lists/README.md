@@ -1,4 +1,4 @@
-# Merge Two Sorted Lists
+# Q1. Merge Two Sorted Lists
 
 ![Difficulty](https://img.shields.io/badge/Difficulty-Easy-green)
 
@@ -6,9 +6,9 @@
 
 You are given the heads of two sorted linked lists `list1` and `list2`.
 
-Merge the two lists into one  **sorted**  list. The list should be made by splicing together the nodes of the first two lists.
+Merge the two lists into one **sorted** list. The merged list must contain all the original nodes, with their links rearranged so that the values are in non-decreasing order.
 
-Return  *the head of the merged linked list*.
+Return *the head of the merged linked list*.
 
  
 
@@ -40,16 +40,16 @@ Output: [0]
 
  **Constraints:** 
 
-- The number of nodes in both lists is in the range [0, 50].
-- -100 <= Node.val <= 100
-- Both list1 and list2 are sorted in non-decreasing order.
+- The number of nodes in both lists is in the range `[0, 50]`.
+- `-100 <= Node.val <= 100`
+- Both `list1` and `list2` are sorted in **non-decreasing** order.
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms (beats 7.79%)  
-**Memory:** 43.8 MB (beats 88.28%)  
-**Submitted:** 2026-11-02T16:05:45.282Z  
+**Runtime:** 1 ms (beats 21.16%)  
+**Memory:** 43.8 MB (beats 52.31%)  
+**Submitted:** 2026-12-31T06:46:15.592Z  
 
 ```java
 /**
@@ -67,39 +67,20 @@ class Solution {
         ListNode res = new ListNode(0);
         ListNode head = res;
 
-        while(list1 != null && list2 != null)
-        {
-            int v1 = list1.val, v2 = list2.val;
-            
-            ListNode n;
+        while(list1 != null && list2 != null) {
 
-            if(v1 < v2) {
-                n = new ListNode(v1);
+            if(list1.val <= list2.val) {
+                head.next = list1;
                 list1 = list1.next;
             } else {
-                n = new ListNode(v2);
+                head.next = list2;
                 list2 = list2.next;
             }
 
-            head.next = n;
             head = head.next;
         }
 
-        while(list1 != null) {
-            ListNode n = new ListNode(list1.val);
-            list1 = list1.next;
-
-            head.next = n;
-            head = head.next;
-        }
-
-        while(list2 != null) {
-            ListNode n = new ListNode(list2.val);
-            list2 = list2.next;
-
-            head.next = n;
-            head = head.next;
-        }
+        head.next = list1 != null ? list1 : list2;
 
         return res.next;
     }
