@@ -1,33 +1,34 @@
 class Solution {
     public String decodeString(String s) {
         StringBuilder res = new StringBuilder();
-        Stack<StringBuilder> strstack = new Stack<>();
-        Stack<Integer> numstack = new Stack<>();
+
+        Stack<StringBuilder> strStack = new Stack<>();
+        Stack<Integer> numStack = new Stack<>();
+
         int n = 0;
 
-        for(char ch : s.toCharArray())
-        {
-            if(Character.isDigit(ch))
+        for(char ch : s.toCharArray()) {
+
+            if(Character.isDigit(ch)) {
                 n = n * 10 + (ch - '0');
-            else if(ch == '[')
-            {
-                strstack.push(res);
-                numstack.push(n);
+            } else if(ch == '[') {
+                strStack.push(res);
+                numStack.push(n);
+
                 n = 0;
                 res = new StringBuilder();
-            }
-            else if(ch == ']') 
-            {
-                int c = numstack.pop();
-                StringBuilder str = strstack.pop();
+            } else if(ch == ']') {
+                int count = numStack.pop();
+                StringBuilder temp = strStack.pop();
 
-                while(c-- > 0)
-                    str.append(res);
+                while(count-- > 0) {
+                    temp.append(res);
+                }
 
-                res = str;
-            } 
-            else
+                res = temp;
+            } else {
                 res.append(ch);
+            }
         }
 
         return res.toString();
